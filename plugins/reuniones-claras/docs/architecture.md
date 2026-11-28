@@ -124,7 +124,7 @@ Cada solicitud atraviesa estas capas, en este orden. Todo ocurre en memoria y no
 |---|---|
 | Servidor MCP y herramienta | Implementado y **desplegado** en Vercel |
 | Pruebas | 140 automatizadas, extremo a extremo con el cliente oficial y verificación remota 10/10 en `api.numen.la` |
-| Paquete del plugin (manifiesto, `mcp.json`, Skill) | Implementado (ZIP v0.2.0) |
+| Paquete del plugin (manifiesto, `mcp.json`, Skill) | Implementado (ZIP v0.2.1) |
 | Dominio `api.numen.la` | Configurado, solo DNS (sin proxy de Cloudflare) |
 | Límite de frecuencia | Configurado en el Firewall de Vercel; el umbral exacto no está verificado |
 | Privacidad y términos en la web | Publicados en producción; **pendiente de revisión legal** |

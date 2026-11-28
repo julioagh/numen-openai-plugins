@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "reuniones-claras-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Convierte notas de reuniones en decisiones, compromisos y próximos pasos claros.",
   "author": {
     "name": "Numen Coaching & Consulting"
@@ -78,7 +78,7 @@
         "commerce_description": "Este plugin es gratuito y no vende productos ni procesa pagos."
       },
       "publication": {
-        "release_notes": "Versión 0.2.0: primera versión con servidor MCP. Añade la herramienta validate_meeting_record, que revisa con reglas determinísticas la coherencia del registro estructurado que genera la Skill (responsables o fechas ausentes, fechas ambiguas, clasificaciones inconsistentes) y la integra en la respuesta. No requiere autenticación y la aplicación no almacena lo recibido."
+        "release_notes": "Versión 0.2.1: primera versión con servidor MCP. Añade la herramienta validate_meeting_record, que revisa con reglas determinísticas la coherencia del registro estructurado que genera la Skill (responsables o fechas ausentes, fechas ambiguas, clasificaciones inconsistentes) y la integra en la respuesta. No requiere autenticación y la aplicación no almacena lo recibido."
       }
     }
   }

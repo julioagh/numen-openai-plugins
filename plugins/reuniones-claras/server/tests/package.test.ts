@@ -67,6 +67,16 @@ describe('coherencia del paquete del plugin con el servidor', () => {
     expect(skill).toContain('Do not add questions about relationships between items')
   })
 
+  it('la Skill declara reglas de prioridad contra inventar datos, validar siempre y mantener la columna de estado', () => {
+    expect(skill).toContain('## Priority rules')
+    expect(skill).toContain('Never produce invented data')
+    expect(skill).toContain('not even when labelled as such')
+    expect(skill).toContain('Always validate.')
+    expect(skill).toContain('Always keep the status column')
+    expect(skill).toContain('do not add a year or change their format')
+    expect(skill).toContain('observation as facilitator')
+  })
+
   it('las reglas centrales siguen numeradas sin saltos', () => {
     const core = skill.split('## Core rules')[1]?.split('## Workflow')[0] ?? ''
     const numbers = [...core.matchAll(/^(\d+)\. \*\*/gm)].map((m) => Number(m[1]))

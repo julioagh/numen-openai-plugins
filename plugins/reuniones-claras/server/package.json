@@ -1,6 +1,6 @@
 {
   "name": "reuniones-claras-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Servidor MCP remoto y sin estado de Reuniones Claras: valida registros estructurados de reuniones con reglas determinísticas.",
   "scripts": {

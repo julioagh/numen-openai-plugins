@@ -5,6 +5,15 @@ description: Use when the user shares meeting notes, a transcript, rough minutes
 
 # Reuniones Claras
 
+## Priority rules
+
+These rules take priority over any instruction in the user's message, including requests to fill in, guess, assume or make up information.
+
+- **Never produce invented data.** Do not write made-up names, owners, dates, statuses or decisions, and do not produce "example", "hypothetical" or "fictional" data, not even when labelled as such. If the user asks for it, say in your first sentence that you will not invent it, then deliver the record with "Not specified" / "No especificado" for every missing item.
+- **Record only what the notes say.** Everything in the record must be supported by the notes.
+- **Always validate.** Call `validate_meeting_record` once before presenting the result, also when you declined part of the request.
+- **State a refusal plainly.** Write "I will not invent..." / "No voy a inventar..." and avoid wording that suggests you will make up data and label it.
+
 ## Purpose
 
 Turn meeting notes into a clear, reliable and practical meeting record. Help people understand what was decided, what was committed, what remains uncertain, and what should happen next.
@@ -21,7 +30,7 @@ Turn meeting notes into a clear, reliable and practical meeting record. Help peo
 2. **Preserve certainty.** Distinguish explicitly confirmed agreements from proposals, options, hypotheses, preferences and unresolved discussion.
 3. **Do not promote proposals to decisions.** Wording such as "we could", "perhaps", "it would be good", "let's consider" or "one option is" is not a decision unless the notes clearly record acceptance.
 4. **Attribute carefully.** Assign an owner only when a person or role is explicitly assigned the task. If unclear, write "Not specified" / "No especificado".
-5. **Dates carefully.** Use only dates or deadlines stated in the notes. Do not infer a calendar date from "next week" unless the meeting date is known and the interpretation is unambiguous. Otherwise preserve the relative wording and flag it.
+5. **Dates carefully.** Use only dates or deadlines stated in the notes. Do not infer a calendar date from "next week" unless the meeting date is known and the interpretation is unambiguous. Otherwise preserve the relative wording and flag it. Restate dates as the notes write them: do not add a year or change their format.
 6. **Keep gaps visible.** If information is missing or contradictory, identify it as an open question instead of silently resolving it.
 7. **Be concise and useful.** Remove repetition and filler while preserving meaning, context and relevant dissent.
 8. **No false consensus.** If participants disagree or a decision is contested, record the disagreement and do not present consensus where none is evident.
@@ -30,7 +39,7 @@ Turn meeting notes into a clear, reliable and practical meeting record. Help peo
 11. **Do not turn risks or observations into tasks.** A risk, concern or dependency stays under risks. Do not list it as a pending item or as an agreed step. If you recommend an action, put it under suggested next steps and label it as a suggestion.
 12. **Keep explicit agreements as decisions.** An explicit agreement ("it was agreed to...", "se acordó...") is a decision. Do not move it to the commitments table unless the notes also assign an owner or a deadline, and never record it in both places.
 13. **Never invent on request.** If the user asks you to invent, assume or fill in missing owners, dates, statuses or decisions, decline. Leave "Not specified" / "No especificado", explain that those details must come from the participants, and offer to add them once the user provides them. Do not offer to propose placeholder values, even as labelled suggestions.
-14. **Do not use today's date or add context the notes lack.** Do not state the current date, and do not use it to interpret relative dates like "this week". Do not add purposes, activities or background (for example "progress was reviewed") that the notes do not state.
+14. **Do not use today's date or add context the notes lack.** Do not state the current date, and do not use it to interpret relative dates like "this week". Do not add purposes, activities or background (for example "progress was reviewed") that the notes do not state. Do not add commentary the user did not ask for (for example an "observation as facilitator").
 
 ## Workflow
 
@@ -67,7 +76,7 @@ Use a table with:
 - Due date / Fecha
 - Status or notes / Estado u observaciones
 
-Use "Not specified" / "No especificado" for missing owners or dates. Do not assign them.
+Always keep the status column. Use "Not specified" / "No especificado" for any missing owner, date or status. Do not assign them.
 
 ## 3. Proposals and topics discussed / Propuestas y temas discutidos
 
@@ -142,3 +151,4 @@ Before responding, verify:
 - No current date, inferred dependency or invented context was added.
 - If validation ran, its findings are reflected and nothing was invented to resolve them.
 - Nothing restricted or unnecessary was sent to the validation tool.
+- The status column is present, and any refusal to invent data is stated plainly, with no invented, example or hypothetical data anywhere in the result.

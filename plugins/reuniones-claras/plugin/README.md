@@ -25,4 +25,4 @@ El paquete contiene una **Skill** y declara un **servidor MCP remoto** (`mcp.jso
 - `assets/reuniones-claras.png`: icono provisional.
 
 ## Estado
-Versión 0.2.0. Los archivos de este directorio **no incluyen** `__MACOSX` ni `.DS_Store`; el ZIP se genera con `../scripts/build-plugin-zip.sh`. La URL `api.numen.la` es el destino previsto: **todavía no está configurada**. La validación local no equivale a aprobación de OpenAI.
+Versión 0.2.1. Los archivos de este directorio **no incluyen** `__MACOSX` ni `.DS_Store`; el ZIP se genera con `../scripts/build-plugin-zip.sh`. La URL `api.numen.la` es el destino previsto: **todavía no está configurada**. La validación local no equivale a aprobación de OpenAI.

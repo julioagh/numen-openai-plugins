@@ -4,7 +4,7 @@ import { InputSchema, OutputSchema } from './schema'
 import { formatResultText, validateMeetingRecord } from './validate'
 
 /** Mantener igual que `version` en package.json (hay una prueba que lo comprueba). */
-export const SERVER_VERSION = '0.2.0'
+export const SERVER_VERSION = '0.2.1'
 export const TOOL_NAME = 'validate_meeting_record'
 
 export const TOOL_DESCRIPTION =
