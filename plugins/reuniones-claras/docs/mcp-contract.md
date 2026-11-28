@@ -110,6 +110,10 @@ La respuesta incluye también `content[0].text` con el mismo resultado en texto 
 
 Llamadas sin `Origin` (servidor a servidor, como ChatGPT) se aceptan. Si un navegador envía `Origin`, debe estar en la lista permitida (la especificación MCP exige validarlo contra DNS rebinding): `chatgpt.com`, `chat.openai.com`, `platform.openai.com`, `www.numen.la`, `numen.la`, `api.numen.la`; se pueden añadir más con la variable `MCP_ALLOWED_ORIGINS` (separadas por comas). Fuera de producción también se aceptan `localhost` y `127.0.0.1`.
 
+## Instrucciones del servidor
+
+En `initialize` el servidor envía al modelo un texto breve (`instructions`, en español e inglés) con dos ideas: la validación no almacena nada y solo recibe campos estructurados, y quien use la herramienta **no debe inventar responsables, fechas, estados ni decisiones aunque el usuario lo pida**, ni escribir datos de ejemplo o ficticios. Refuerza la regla equivalente de la Skill; no cambia el comportamiento de la herramienta. El texto está en `SERVER_INSTRUCTIONS` (`lib/mcp/server.ts`) y una prueba comprueba que se envía y que es breve. El portal de OpenAI lo muestra como *Server instructions* y se actualiza al volver a escanear (*Rescan*).
+
 No hay CORS: los clientes previstos llaman de servidor a servidor.
 
 Versiones de protocolo negociadas en `initialize`: 2024-11-05, 2025-03-26, 2025-06-18 y 2025-11-25 (verificado en pruebas). El SDK v2 implementa además la especificación 2026-07-28 y el cliente oficial la usa en la prueba de extremo a extremo.
