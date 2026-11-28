@@ -17,6 +17,14 @@ describe('protocolo MCP (Streamable HTTP, sin estado)', () => {
     expect(r.headers.get('mcp-session-id')).toBeNull()
   })
 
+  it('initialize incluye las instrucciones del servidor con la regla de no inventar datos', async () => {
+    const r = await init()
+    const instructions: string = r.json.result.instructions
+    expect(instructions).toContain('Nunca inventes responsables, fechas, estados ni decisiones')
+    expect(instructions).toContain('Never invent owners, dates, statuses or decisions')
+    expect(instructions.length).toBeLessThan(1500)
+  })
+
   it('tools/list funciona sin initialize previo y expone una sola herramienta de solo lectura', async () => {
     const r = await rpc('tools/list')
     expect(r.status).toBe(200)
