@@ -12,6 +12,10 @@ Cada plugin vive en `plugins/<nombre>/` y es autocontenido:
 
 | Plugin | Estado |
 |---|---|
-| [Reuniones Claras](plugins/reuniones-claras/) | En desarrollo: servidor MCP y paquete implementados; despliegue y publicación pendientes |
+| [Reuniones Claras](plugins/reuniones-claras/) | Servidor MCP desplegado; versión 0.2.0 **en revisión** de OpenAI |
 
 El sitio público y la documentación de producto están en https://www.numen.la/plugins
+
+## Guía para publicar un plugin nuevo
+
+[`docs/playbook-nuevo-plugin.md`](docs/playbook-nuevo-plugin.md): fases, decisiones previas y errores a evitar, capitalizados con Reuniones Claras.
