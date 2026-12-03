@@ -34,11 +34,26 @@ Excepción conocida y documentada: para una herramienta inexistente, el SDK repi
 
 No se debe afirmar que el sistema es "privado", "seguro" o "sin retención" hasta comprobar estos puntos:
 
-1. **Registros de la plataforma de alojamiento.** La documentación de Vercel indica que cada línea escrita en la salida estándar de una función queda como una entrada de registro. El código no escribe nada, pero **no se ha confirmado** qué metadatos de solicitud (ruta, método, estado, IP, agente de usuario) conserva Vercel ni si conserva cuerpos de solicitud, ni durante cuánto tiempo para el plan elegido.
+1. **Registros de la plataforma de alojamiento.** *Comprobación parcial hecha el 2 de diciembre de 2026 (ver abajo): en la pantalla de registros de Vercel solo se ven metadatos y el cuerpo no figura. Lo que sigue sin confirmarse es lo que Vercel conserva fuera de esa pantalla.* La documentación de Vercel indica que cada línea escrita en la salida estándar de una función queda como una entrada de registro. El código no escribe nada, pero **no se ha confirmado** qué metadatos de solicitud (ruta, método, estado, IP, agente de usuario) conserva Vercel ni si conserva cuerpos de solicitud, ni durante cuánto tiempo para el plan elegido.
 2. **Cloudflare.** `api.numen.la` está configurado solo con DNS, sin proxy: las respuestas salen con `server: Vercel` y sin cabeceras de Cloudflare, así que Cloudflare no interviene en la ruta de datos del servidor MCP. Cloudflare sí sigue delante de las páginas del sitio web. Si en el futuro se activa el proxy en ese host, el tráfico (incluido el cuerpo) pasaría por Cloudflare y habría que actualizar esta sección y la política de privacidad.
 3. **OpenAI.** El contenido pasa por ChatGPT antes de llegar al servidor y el resultado vuelve por el mismo camino; su tratamiento se rige por las políticas de OpenAI. OpenAI además analiza el servidor a diario (`tools/list`) y durante la revisión.
-4. **Límite de frecuencia.** En funciones sin estado no es fiable limitarlo en memoria; se configuró en el Firewall de Vercel (regla `Limite MCP`: 60 s, 300 solicitudes por IP, respuesta 429). Se observó una respuesta 429 en pruebas, pero **el umbral exacto no está verificado**: desde el entorno de pruebas las solicitudes no salían de una IP estable.
+4. **Límite de frecuencia.** En funciones sin estado no es fiable limitarlo en memoria; se configuró en el Firewall de Vercel (regla `Limite MCP`: 60 s, 100 solicitudes por IP, respuesta 429). Se observó una respuesta 429 en pruebas, pero **el umbral exacto no está verificado**: desde el entorno de pruebas las solicitudes no salían de una IP estable.
 5. **Conservación en infraestructura.** No se han definido plazos propios porque Numen no almacena el contenido; los de los proveedores dependen de sus planes y configuración.
+
+## Comprobación en los registros de Vercel (2 de diciembre de 2026)
+
+Se envió a producción (`api.numen.la/mcp`) la prueba de humo, que incluye un registro de ejemplo con el texto único `MARCADOR_SMOKE_7c41`, y se abrió el detalle de una invocación en *Logs* del proyecto en Vercel.
+
+**Lo que se vio** (plan Hobby, proyecto en producción):
+- La lista de registros muestra solo hora, estado, método y ruta.
+- El detalle de una invocación `POST /mcp` 200 muestra: marca de tiempo, identificador de la solicitud, estado, ruta, método, host, **agente de usuario**, región de borde y de función, duración, memoria y CPU. El único mensaje es la línea de la solicitud: `POST api.numen.la/mcp`. **No aparece el cuerpo de la solicitud ni ningún texto de la aplicación.**
+- **Región de ejecución de la función: `iad1` (Washington D. C., EE. UU.).**
+
+**Límites de esta comprobación:**
+- El buscador de esa pantalla busca en rutas y filtros, no en el contenido: que el marcador no aparezca al buscarlo **no prueba** nada. La prueba es la revisión del detalle de la invocación.
+- No dice qué conserva Vercel internamente fuera de esa pantalla, ni por cuánto tiempo.
+
+**Para la revisión legal:** el servidor MCP procesa en **EE. UU.** (`iad1`), por lo que conviene que la política de privacidad lo diga de forma explícita en la sección de transferencias internacionales. Hoy esa sección es genérica y usa como ejemplo a Cloudflare Web Analytics.
 
 ## Requisitos de OpenAI que condicionan el diseño
 
