@@ -134,12 +134,26 @@ Siguiente paso recomendado: convertir `plugins/reuniones-claras/` en una plantil
 
 ---
 
-## 8. Por completar tras la revisión (sin confirmar)
+## 8. Resultado de la revisión de Reuniones Claras
 
-- [ ] Tiempo real de revisión.
-- [ ] Si aceptaron el video grabado desde el plugin personal.
-- [ ] Comentarios del revisor, caso por caso (en especial el negativo de *no inventar datos*).
-- [ ] Pasos de publicación (**Publish plugin**) y qué cambia después (escaneos diarios del MCP).
+**Aprobado.** Datos reales del proceso (las fechas exactas son aproximadas, tomadas de la conversación de trabajo):
+
+| Dato | Valor |
+|---|---|
+| Plazo anunciado por el portal al enviar | **Hasta 15 días** |
+| Plazo real | **Menos de 5 días** desde el envío (estimado) |
+| Cómo llegó el aviso | Correo de `noreply@tm.openai.com`, al correo de la cuenta de OpenAI. Asunto: *"Se aprobó el envío del complemento para ChatGPT [asdk_app_…]"* (en el portal en español, "complemento" = plugin) |
+| Contenido del correo | Solo dice que fue **aprobado y está listo para su publicación**. **Sin comentarios del revisor** |
+| Dónde se ve | Columna **Review status** de la página de plugins. El correo puede tardar o pasar desapercibido: revisar también el spam |
+| Video | Se envió el grabado desde el **plugin personal** (misma Skill, mismo servidor, otro cableado). La revisión fue aprobada con él: **sirvió** |
+
+**Publicación:** hecha por el propietario desde el portal (**Publish plugin**), después de la aprobación. El enlace público (`chatgpt.com/plugins/plugin_asdk_app_…`) funcionó y se enlazó desde el sitio de Numen.
+
+**Verificación posterior a la aprobación**, probada con el plugin ya listado: instalar desde la página pública, ejecutar el caso positivo y el negativo de *no inventar datos*, y comprobar que se ve la llamada a la herramienta.
+
+### Pendiente de confirmar
+- [x] **Publicar tras aprobar:** confirmado. El correo de aprobación dice *"listo para su publicación"* y la publicación es un paso separado, que se hace en el portal.
+- [ ] Qué cambia después de publicar (escaneos diarios del MCP, actualizaciones de la Skill con un ZIP nuevo **al mismo plugin**).
 - [ ] Qué hacer si piden cambios: cuándo cancelar la revisión y subir una versión nueva.
 - [ ] Resultado de la revisión legal y decisión sobre ofrecerlo también en Claude (`plugins/reuniones-claras/docs/claude-setup.md`, ramas `feat/skill-build-script` y `feat/plugin-claude-usage`).
 
